@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RisaMic — Tus memes, por el micrófono · Gratis y open source</title>
+<meta name="description" content="Reproduce memes y efectos de sonido como si salieran por tu micrófono, mezclados con tu voz. Gratis y de código abierto (MIT) para Windows, macOS y Linux. Funciona en Discord, WhatsApp, Meet y tus juegos.">
+<style>
+  :root{
+    --bg:#0b0e1a; --card:#151a2e; --row:#1d2340; --line:#252c4d;
+    --text:#eef1ff; --muted:#98a0c4; --violet:#7c5cff; --pink:#ec4899;
+    --grad:linear-gradient(120deg,#7c5cff 0%,#b44bff 45%,#ec4899 100%);
+    --good:#22d3a6; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(900px 500px at 15% -10%,rgba(124,92,255,.28),transparent 60%),
+               radial-gradient(800px 500px at 95% 5%,rgba(236,72,153,.20),transparent 60%)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+  .logo{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;box-shadow:0 6px 20px rgba(124,92,255,.35)}
+  .logo svg{width:24px;height:24px}
+  nav{display:flex;gap:24px;align-items:center;font-size:15px}
+  nav a{text-decoration:none;color:var(--muted)}
+  nav a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font-size:16px;transition:transform .12s ease,filter .12s ease}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+  .btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 28px rgba(124,92,255,.35)}
+  .btn-ghost{background:rgba(255,255,255,.06);border-color:var(--line);color:var(--text)}
+  .btn-sm{padding:9px 15px;font-size:14px;border-radius:10px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:46px 0 60px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(34,211,166,.12);color:var(--good);border:1px solid rgba(34,211,166,.3);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-.02em;margin:16px 0 14px}
+  h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:19px;color:var(--muted);max-width:560px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 12px}
+  .trust{color:var(--muted);font-size:14px}
+  /* mock de la app */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+  .mock-title{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .mock-title .logo{width:34px;height:34px;border-radius:10px}
+  .pill{background:#123c33;color:var(--good);font-size:11px;font-weight:800;letter-spacing:.4px;padding:5px 10px;border-radius:8px}
+  .mock-card{background:#111527;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+  .slider{display:flex;align-items:center;gap:10px;font-size:13px;margin:7px 0;color:#cfd4f2}
+  .slider b{width:74px;font-weight:600}
+  .track{flex:1;height:6px;border-radius:99px;background:#262c4a;position:relative}
+  .track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--violet);width:75%}
+  .track em{position:absolute;right:22%;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--violet)}
+  .mock-row{display:flex;justify-content:space-between;align-items:center;background:var(--row);border-radius:10px;padding:9px 12px;font-size:14px;margin:6px 0}
+  .mock-row.playing{background:var(--grad);font-weight:700}
+  .mock-row small{color:#aeb5da;font-size:12px}
+  .mock-row.playing small{color:#fff;opacity:.85}
+  section{padding:56px 0}
+  h2{font-size:clamp(26px,3.4vw,38px);letter-spacing:-.01em;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:17px;max-width:680px;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .feat .ic{font-size:24px;margin-bottom:8px}
+  .feat h3{margin:0 0 6px;font-size:17px}
+  .feat p{margin:0;color:var(--muted);font-size:14.5px}
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:18px;width:30px;height:30px;border-radius:9px;background:var(--grad);display:grid;place-items:center;font-weight:800}
+  .step h3{margin:8px 0 6px;font-size:17px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  /* descargas */
+  .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .dlcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .dlcard.main{border-color:rgba(124,92,255,.55);background:linear-gradient(180deg,rgba(124,92,255,.14),rgba(21,26,46,.95) 45%)}
+  .dlcard h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+  .tag{font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;background:#123c33;color:var(--good);letter-spacing:.3px}
+  .tag.beta{background:rgba(255,180,84,.14);color:#ffb454}
+  .dlcard p{margin:0;color:var(--muted);font-size:14px}
+  .dlcard code{background:#0e1222;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12.5px;color:#cdd3f5}
+  .dlcard .btn{margin-top:auto}
+  .dlcard ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px}
+  .fine{color:var(--muted);font-size:13px;margin-top:14px}
+  /* open source */
+  .oss{background:linear-gradient(180deg,rgba(34,211,166,.10),rgba(21,26,46,.95) 55%);border:1px solid rgba(34,211,166,.35);border-radius:24px;padding:28px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+  .oss h2{margin:0 0 6px}
+  .oss p{margin:0;color:var(--muted);max-width:640px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:16px}
+  details p{color:var(--muted);margin:10px 0 2px;font-size:15px}
+  details code{background:#0e1222;border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:13px;color:#cdd3f5}
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none;margin-right:16px}
+  footer a:hover{color:var(--text)}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}.grid,.steps,.dl{grid-template-columns:1fr}nav a:not(.btn){display:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <a class="brand" href="#">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="7.6" y="3" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M5.6 10.4a4.6 4.6 0 0 0 9.2 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M10.2 15v2.6M7.4 17.8h5.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M17 6.6c1.5 1.4 1.5 6 0 7.4" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </span>
+      RisaMic
+    </a>
+    <nav>
+      <a href="#como">Cómo funciona</a>
+      <a href="#descargar">Descargar</a>
+      <a href="#faq">Preguntas</a>
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Gael1435/RisaMic" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-primary btn-sm" href="#descargar">Descargar gratis</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge">● Gratis y open source · MIT · Windows · macOS · Linux</span>
+      <h1>Tus memes, <span>por el micrófono.</span></h1>
+      <p class="lead">Reproduce tus sonidos y memes favoritos mientras hablas: en Discord, WhatsApp, Meet o tus juegos te oirán <b>a ti y a los memes a la vez</b>. Sin pagos, sin cuentas y sin configuraciones complicadas.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#descargar">⬇ Descargar gratis</a>
+        <a class="btn btn-ghost" href="https://github.com/Gael1435/RisaMic" target="_blank" rel="noopener">Ver código en GitHub</a>
+      </div>
+      <div class="trust">Licencia MIT · Sin anuncios · 100 % local: tu audio no sale de tu PC</div>
+    </div>
+
+    <div class="mock" aria-label="Vista previa de RisaMic">
+      <div class="mock-head">
+        <div class="mock-title">
+          <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="7.6" y="3" width="5.2" height="9.2" rx="2.6" fill="#fff"/><path d="M5.6 10.4a4.6 4.6 0 0 0 9.2 0" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M10.2 15v2.6M7.4 17.8h5.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M17 6.6c1.5 1.4 1.5 6 0 7.4" stroke="#67e8f9" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+          RisaMic
+        </div>
+        <span class="pill">● TRANSMITIENDO</span>
+      </div>
+      <div class="mock-card">
+        <div class="slider"><b>Tu voz</b><span class="track"><i style="width:50%"></i><em style="right:46%"></em></span><span>100%</span></div>
+        <div class="slider"><b>Memes</b><span class="track"><i style="width:66%"></i><em style="right:29%"></em></span><span>100%</span></div>
+        <div class="slider"><b>Monitor</b><span class="track"><i style="width:66%"></i><em style="right:29%"></em></span><span>100%</span></div>
+      </div>
+      <div class="mock-row playing"><span>▶　Vine Boom</span><small>Ctrl+Alt+1</small></div>
+      <div class="mock-row"><span>▶　Risa de El Risitas</span><small>Ctrl+Alt+2</small></div>
+      <div class="mock-row"><span>▶　Among Us — Rol impostor</span><small>Ctrl+Alt+3</small></div>
+      <div class="mock-row"><span>▶　Tralalero Tralala</span><small>Ctrl+Alt+4</small></div>
+      <div class="mock-row" style="background:transparent;color:var(--muted);font-size:12.5px;justify-content:center">+ Añade los tuyos: mp3, wav, ogg, m4a, mp4…</div>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>Todo lo que necesitas, sin líos</h2>
+    <p class="sub">Diseñado para que suene bien a la primera y para que no tengas que tocar nada raro. Y como es open source, puedes ver exactamente qué hace.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">🎙️</div><h3>Mezcla en vivo</h3><p>Tu voz real y los sonidos salen juntos por el micrófono virtual, con la latencia más baja posible. Tú oyes los memes por tus audífonos.</p></div>
+      <div class="feat"><div class="ic">⌨️</div><h3>Atajos globales</h3><p>Lanza tus sonidos con <b>Ctrl+Alt+1…9</b> y detén con <b>Ctrl+Alt+0</b> sin salir de Discord o del juego (en macOS también ⌘+Alt).</p></div>
+      <div class="feat"><div class="ic">✨</div><h3>Suena nítido</h3><p>Audio a 48 kHz, recorte automático de silencios, volumen uniforme, fundidos sin clics y limitador para que nunca sature.</p></div>
+      <div class="feat"><div class="ic">🧙</div><h3>Cero configuración</h3><p>El asistente inicial prepara el micrófono virtual de tu sistema (VB-CABLE en Windows, BlackHole en macOS, PipeWire/PulseAudio en Linux) y prueba el sonido.</p></div>
+      <div class="feat"><div class="ic">🔒</div><h3>Privacidad total</h3><p>Todo ocurre en tu PC: tu voz y tus audios no se graban ni se envían a ningún servidor. Sin cuentas ni rastreadores.</p></div>
+      <div class="feat"><div class="ic">🎵</div><h3>Tus sonidos, tus reglas</h3><p>Añade cualquier audio o vídeo: mp3, wav, ogg, opus, flac, m4a, mp4, webm… Búsqueda, superposición y biblioteca propia en tu carpeta de música.</p></div>
+    </div>
+  </section>
+
+  <section id="como">
+    <h2>Cómo funciona</h2>
+    <p class="sub">En menos de un minuto, la primera vez.</p>
+    <div class="steps">
+      <div class="step"><h3>Descarga RisaMic</h3><p>Elige tu sistema (Windows, macOS o Linux). En Windows el instalador no necesita permisos de administrador e incluye el instalador del cable de audio virtual.</p></div>
+      <div class="step"><h3>Sigue el asistente</h3><p>Acepta los términos, prepara el micrófono virtual si te falta (en Windows es un clic; en macOS, <code>brew install blackhole-2ch</code>; en Linux es automático) y pulsa «Probar sonido».</p></div>
+      <div class="step"><h3>Hazte oír</h3><p>Añade tus memes y pulsa uno (o usa los atajos). En Discord, WhatsApp, Meet o tu juego te oirán a ti y a los memes.</p></div>
+    </div>
+  </section>
+
+  <section id="descargar">
+    <h2>Descargar gratis</h2>
+    <p class="sub">Elige tu sistema. Todo el código está en <a href="https://github.com/Gael1435/RisaMic" target="_blank" rel="noopener" style="color:#9db4ff">GitHub</a> bajo licencia MIT.</p>
+    <div class="dl">
+      <div class="dlcard main">
+        <h3>🪟 Windows <span class="tag">PROBADO</span></h3>
+        <p>Windows 10 (1809+) y Windows 11 · 64 bits · Instalador ~70 MB.</p>
+        <ul>
+          <li>Incluye VB-CABLE y FFmpeg listos para usar</li>
+          <li>El asistente instala VB-CABLE con un clic (UAC)</li>
+          <li>Elige como micro <b>CABLE Output (VB-Audio Virtual Cable)</b>; RisaMic lo deja predeterminado</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/Gael1435/RisaMic/releases/latest/download/RisaMic_Setup_1.0.0.exe">⬇ Descargar instalador (.exe)</a>
+      </div>
+      <div class="dlcard">
+        <h3>🍏 macOS <span class="tag beta">BETA</span></h3>
+        <p>Apple Silicon e Intel · Compilado automáticamente en GitHub Actions (aún sin probar en Mac real; ¡cuéntanos en Issues!).</p>
+        <ul>
+          <li>Instala el micrófono virtual: <code>brew install blackhole-2ch</code> (<a href="https://existential.audio/blackhole/" target="_blank" rel="noopener" style="color:#9db4ff">BlackHole 2ch</a>, gratis)</li>
+          <li>Instala <code>ffmpeg</code>: <code>brew install ffmpeg</code></li>
+          <li>En Discord/apps elige <b>BlackHole 2ch</b> como micrófono</li>
+          <li>Si macOS bloquea la app: clic derecho → Abrir; da permiso de Accesibilidad para los atajos</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/Gael1435/RisaMic/releases/latest/download/RisaMic-macos.tar.gz">⬇ Descargar para macOS (.tar.gz)</a>
+      </div>
+      <div class="dlcard">
+        <h3>🐧 Linux <span class="tag beta">BETA</span></h3>
+        <p>x64 · PipeWire / PulseAudio · Compilado en GitHub Actions (aún sin probar en escritorio real; ¡cuéntanos en Issues!).</p>
+        <ul>
+          <li>Necesita <code>pactl</code> (PipeWire/PulseAudio) y, para mp3/m4a, <code>ffmpeg</code></li>
+          <li>Crea solo el micrófono <b>RisaMic</b>: elígelo en Discord/apps</li>
+          <li>Descomprime, <code>chmod +x RisaMic/RisaMic</code> y ejecútalo</li>
+          <li>Atajos globales: X11/XWayland (en Wayland puro pueden no funcionar)</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/Gael1435/RisaMic/releases/latest/download/RisaMic-linux-x64.tar.gz">⬇ Descargar para Linux (.tar.gz)</a>
+      </div>
+    </div>
+    <p class="fine">Los binarios de macOS y Linux se generan automáticamente en cada versión desde el código fuente. También puedes ejecutarlo directamente con Python: <code>pip install sounddevice numpy pillow pystray pynput</code> y <code>python run_risamic.py</code> (más instrucciones en el <a href="https://github.com/Gael1435/RisaMic" target="_blank" rel="noopener" style="color:#9db4ff">README</a>). Sin firmar: Windows/macOS pueden mostrar un aviso la primera vez («Más información → Ejecutar de todas formas» / clic derecho → Abrir).</p>
+  </section>
+
+  <section id="opensource">
+    <div class="oss">
+      <div>
+        <h2>Gratis y de código abierto</h2>
+        <p>RisaMic es un proyecto abierto bajo licencia MIT: puedes usarlo, estudiarlo, modificarlo y compartirlo. Si te resulta útil, deja una estrella en GitHub, cuéntanos errores o envía mejoras. ¿Te apetece colaborar? Los Issues y Pull Requests son bienvenidos.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/Gael1435/RisaMic" target="_blank" rel="noopener">★ Ver en GitHub</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details open><summary>¿De verdad es gratis? ¿Cuál es el truco?</summary><p>No hay truco. Es software libre (licencia MIT): gratis para usar, sin cuentas, sin anuncios ni versión «Pro». El código está público en GitHub para que cualquiera pueda auditarlo y mejorarlo.</p></details>
+    <details><summary>¿Funciona en Discord, WhatsApp, Meet o juegos?</summary><p>Sí. RisaMic envía el audio a un micrófono virtual (VB-CABLE en Windows, BlackHole 2ch en macOS, la fuente «RisaMic» en Linux). En Windows además deja el micrófono virtual como predeterminado; en macOS/Linux selecciónalo en los ajustes de la app (en macOS: <code>BlackHole 2ch</code>; en Linux: <code>RisaMic</code>). Consejo en Discord: desactiva la «supresión de ruido» (Krisp) para que no recorte música y efectos.</p></details>
+    <details><summary>¿Tengo que instalar algo más?</summary><p>En Windows no: el instalador incluye VB-CABLE y FFmpeg, y el asistente lo instala con un clic. En macOS necesitas <a href="https://existential.audio/blackhole/" target="_blank" rel="noopener" style="color:#9db4ff">BlackHole 2ch</a> (gratis, <code>brew install blackhole-2ch</code>) y <code>ffmpeg</code> para formatos comprimidos. En Linux basta con PipeWire o PulseAudio (<code>pactl</code>) y <code>ffmpeg</code>.</p></details>
+    <details><summary>¿Los memes están incluidos?</summary><p>No. RisaMic es la herramienta: tú añades tus propios audios (mp3, wav, ogg, m4a, mp4…). En la app tienes un enlace a MyInstants y otras webs para descargar sonidos, y eres responsable de usar material con el que puedas o tengas derecho a hacerlo.</p></details>
+    <details><summary>¿Me oirán a mí y a los memes a la vez?</summary><p>Sí. RisaMic mezcla en tiempo real tu micrófono real con los sonidos que lances, y también oirás los memes por tus audífonos mediante el control «Monitor».</p></details>
+    <details><summary>¿Funciona en el móvil o en Windows antiguo?</summary><p>De momento es para ordenadores: Windows 10/11 (64 bits), macOS 11+ y Linux x64. No hay versión móvil; si te apetece, ¡puedes abrir un Issue proponerla o colaborar!</p></details>
+    <details><summary>¿Cómo puedo colaborar o reportar un fallo?</summary><p>Abre un <a href="https://github.com/Gael1435/RisaMic/issues" target="_blank" rel="noopener" style="color:#9db4ff">Issue en GitHub</a> contando tu sistema, qué esperabas y qué pasó. Las ideas de nuevas funciones y los Pull Requests también son bienvenidos. ¿Probaste en macOS o Linux? Tu experiencia nos ayuda muchísimo.</p></details>
+  </section>
+
+  <footer>
+    <div>© 2026 RisaMic contributors · MIT License · <a href="legal/EULA_ES.txt">Términos de uso</a><a href="legal/PRIVACY_ES.txt">Privacidad</a><a href="legal/THIRD_PARTY_NOTICES.txt">Terceros</a><a href="https://github.com/Gael1435/RisaMic/issues" target="_blank" rel="noopener">Soporte (Issues)</a></div>
+    <div>En Windows usa VB-CABLE de VB-Audio (www.vb-cable.com, donationware) · En macOS, BlackHole 2ch · FFmpeg (LGPL v3)</div>
+  </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+AVISOS DE COMPONENTES DE TERCEROS — RisaMic
+===========================================
+
+RisaMic utiliza o distribuye los siguientes componentes de terceros:
+
+1. VB-CABLE — VB-Audio Virtual Cable (solo Windows)
+   Titular: VB-Audio Software (Vincent Burel) — https://www.vb-cable.com
+   Licencia: Donationware (https://vb-audio.com/Services/licensing.htm)
+   Se distribuye el paquete instalador TAL CUAL, sin modificar, conforme a la
+   política de distribución de VB-Audio para productos comerciales o gratuitos,
+   que exige mantener el modelo donationware e indicar su origen. VB-CABLE es
+   donationware: todas las aportaciones son bienvenidas.
+   Si se despliega en empresas u organizaciones, el distribuidor debe comprar
+   las licencias correspondientes en la tienda de VB-Audio.
+
+2. BlackHole 2ch (macOS) — Existential Audio — https://existential.audio/blackhole/
+   Licencia: GNU GPL v3. No se incluye en el instalador: el usuario lo instala
+   por su cuenta (Homebrew o descarga oficial).
+
+3. FFmpeg (build LGPL v3, ffmpeg-n9.1 win64 lgpl-shared, de FFmpeg-Builds)
+   Web: https://ffmpeg.org — Binarios: https://github.com/BtbN/FFmpeg-Builds
+   Licencia: GNU Lesser General Public License v3 (LGPL-3.0).
+   Se incluye el texto de la licencia en redist/ffmpeg/LICENSE.txt y el código
+   fuente correspondiente está disponible en los enlaces anteriores.
+
+4. Python (CPython) — Python Software Foundation License Version 2.
+5. NumPy — BSD 3-Clause License.
+6. python-sounddevice — MIT License. PortAudio — MIT License.
+7. Pillow (PIL) — MIT-CMU / HPND License.
+8. pystray — GNU LGPL v3 (https://github.com/moses-palmer/pystray).
+9. pynput — GNU LGPL v3 (https://github.com/moses-palmer/pynput).
+10. PyInstaller (solo empaquetado; no forma parte del programa en ejecución).
+11. tkinter / Tcl / Tk — licencias BSD-style del proyecto Tcl/Tk.
+12. Inno Setup (solo compilación del instalador de Windows).
+
+Las licencias completas de cada componente están disponibles en las webs
+oficiales indicadas y en la carpeta legal del producto cuando la normativa lo
+requiere.

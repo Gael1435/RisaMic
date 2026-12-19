@@ -1,0 +1,23 @@
+VB-CABLE — VB-Audio Virtual Cable
+=================================
+
+Este paquete contiene el instalador original de VB-CABLE de VB-Audio
+(distribuido TAL CUAL, sin modificar):
+
+    Origen:             www.vb-cable.com  (VB-Audio Software, V. Burel)
+    Modelo de licencia: Donationware — todas las participaciones son bienvenidas.
+    Licencia de uso:    https://vb-audio.com/Services/licensing.htm
+
+VB-CABLE es donationware: puedes usarlo gratis y, si te resulta útil o lo usas
+de forma profesional, se te invita a apoyar el proyecto con una donación o a
+comprar una licencia en la tienda de VB-Audio (https://shop.vb-audio.com).
+
+Distribución junto a RisaMic:
+  La licencia de VB-Audio permite distribuir el paquete VB-CABLE tal cual junto
+  a aplicaciones comerciales siempre que se mantenga el modelo donationware y
+  se indique su origen (www.vb-cable.com). Este archivo cumple esa atribución.
+
+Uso en entornos profesionales / volumen:
+  Si VB-CABLE se despliega en empresas u organizaciones donde los usuarios
+  finales no pueden donar por sí mismos, el distribuidor debe comprar las
+  licencias correspondientes en la tienda de VB-Audio.

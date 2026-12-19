@@ -1,0 +1,66 @@
+name: Build
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            asset: RisaMic-windows-x64.zip
+          - os: macos-latest
+            name: macos
+            asset: RisaMic-macos.tar.gz
+          - os: ubuntu-latest
+            name: linux
+            asset: RisaMic-linux-x64.tar.gz
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python (Windows/macOS)
+        if: matrix.name != 'linux'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Python with Tk (Linux system Python + venv)
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 python3-venv python3-pip python3-tk libportaudio2 ffmpeg
+          python3 -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy sounddevice pillow pystray pynput pyinstaller
+
+      - name: Build with PyInstaller
+        run: python -m PyInstaller --noconfirm --clean RisaMic.spec
+
+      - name: Package artifact
+        run: python build/package_artifact.py ${{ matrix.name }} ${{ matrix.asset }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RisaMic-${{ matrix.name }}
+          path: ${{ matrix.asset }}
+
+      - name: Attach artifact to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}

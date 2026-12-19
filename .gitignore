@@ -1,0 +1,21 @@
+# Binarios y artefactos de compilaci??n
+__pycache__/
+*.pyc
+*.pyo
+build/RisaMic/
+dist/
+dist_installer/
+*.spec.bak
+
+# Redistribuibles de terceros (se descargan para compilar; ver README)
+redist/ffmpeg/
+redist/vbcable/*
+!redist/vbcable/ATTRIBUTION.txt
+
+# Herramientas locales de compilaci??n
+tools/InnoSetup/
+
+# Configuraci??n/datos locales
+config.json
+license.key
+*.log

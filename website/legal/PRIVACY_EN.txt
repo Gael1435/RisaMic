@@ -1,0 +1,36 @@
+PRIVACY POLICY — RisaMic
+========================
+
+RisaMic is a free and open-source project, designed to run locally and
+respect your privacy.
+
+1. AUDIO
+Your microphone and your sound files are processed only on your own computer
+and in real time. They are NOT recorded, stored or sent to any server.
+
+2. SETTINGS
+Your configuration (language, volumes, chosen microphone and sounds folder)
+is stored on your computer. On Windows: %APPDATA%\RisaMic; on macOS:
+~/Library/Application Support/RisaMic; on Linux: ~/.config/RisaMic. None of
+this is sent to the Internet.
+
+3. NO TELEMETRY
+The application contains no advertising, trackers or usage analytics.
+
+4. UPDATE CHECK (OPTIONAL)
+If you press "Check for updates" in "About", the application makes an
+Internet request that contains no personal data.
+
+5. THIRD PARTIES
+If you download RisaMic from GitHub, GitHub processes your data under its
+own privacy policy. Third-party websites that you choose to open from the
+application (GitHub, MyInstants, VB-Audio, Existential Audio…) have their own
+policies.
+
+6. RIGHTS (GDPR)
+We do not process your personal data on our servers. For any question or
+request, open an Issue at https://github.com/Gael1435/RisaMic.
+
+7. CHANGES
+The current version of this policy will always be available in the
+repository and on the project website.

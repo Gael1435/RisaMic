@@ -1,0 +1,36 @@
+POLÍTICA DE PRIVACIDAD — RisaMic
+================================
+
+RisaMic es un proyecto gratuito y de código abierto, diseñado para funcionar
+en local y respetar tu privacidad.
+
+1. AUDIO
+Tu micrófono y tus archivos de sonido se procesan únicamente en tu propio
+equipo y en tiempo real. NO se graban, almacenan ni envían a ningún servidor.
+
+2. CONFIGURACIÓN
+Se guarda en tu equipo tu configuración (idioma, volúmenes, micrófono y
+carpeta de sonidos elegidos). En Windows, en %APPDATA%\RisaMic; en macOS, en
+~/Library/Application Support/RisaMic; en Linux, en ~/.config/RisaMic. Nada
+de esto se envía a Internet.
+
+3. SIN TELEMETRÍA
+La aplicación no incluye publicidad, rastreadores ni analítica de uso.
+
+4. COMPROBACIÓN DE ACTUALIZACIONES (OPCIONAL)
+Si pulsas «Buscar actualizaciones» en «Acerca de», la aplicación realiza una
+petición a Internet que no incluye datos personales.
+
+5. TERCEROS
+Si descargas RisaMic desde GitHub, GitHub trata tus datos conforme a su
+propia política de privacidad. Las webs de terceros que decidas abrir desde
+la aplicación (GitHub, MyInstants, VB-Audio, Existential Audio…) tienen sus
+propias políticas.
+
+6. DERECHOS (RGPD)
+No tratamos datos personales tuyos en servidores nuestros. Para cualquier
+duda o solicitud, abre un Issue en https://github.com/Gael1435/RisaMic.
+
+7. CAMBIOS
+La versión vigente de esta política estará siempre en el repositorio y en la
+web del proyecto.

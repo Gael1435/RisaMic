@@ -1,0 +1,40 @@
+TÉRMINOS DE USO Y LICENCIA — RisaMic
+====================================
+
+RisaMic es un programa gratuito y de código abierto publicado bajo la
+licencia MIT (ver archivo LICENSE en el repositorio
+https://github.com/Gael1435/RisaMic).
+
+1. LICENCIA DEL CÓDIGO
+Puedes usar, copiar, modificar y redistribuir el Software conforme a la
+licencia MIT. El Software se entrega "tal cual", sin garantías de ningún tipo.
+
+2. CONTENIDO QUE TÚ APORTAS
+RisaMic es una herramienta para reproducir archivos de audio que tú aportas,
+mezclados con tu voz. No incluye ni licencia ningún contenido de audio, meme
+o sonido de terceros que descargues o importes. Eres responsable de los
+archivos que importes, publiques o transmitas y de disponer de los derechos
+necesarios sobre ellos, así como de cumplir las normas de las plataformas
+en las que los uses.
+
+3. COMPONENTES DE TERCEROS
+El Software utiliza o distribuye componentes de terceros (VB-CABLE de
+VB-Audio, BlackHole 2ch de Existential Audio, FFmpeg, Python, NumPy,
+PortAudio, Pillow, pystray, pynput, Inno Setup...), cada uno bajo su propia
+licencia, que prevalece sobre estos términos. Detalles en
+THIRD_PARTY_NOTICES.txt.
+En Windows, el instalador de VB-CABLE se distribuye tal cual, con atribución
+a VB-Audio (www.vb-cable.com); VB-CABLE es donationware: todas las
+aportaciones son bienvenidas.
+
+4. PRIVACIDAD
+El programa funciona en local: no se graba ni se envía tu voz ni tus audios.
+Ver la Política de privacidad.
+
+5. SIN GARANTÍA
+El Software se proporciona "tal cual", sin garantía de funcionamiento
+ininterrumpido o libre de errores. Nada en este documento limita los derechos
+que la legislación de consumo o la licencia MIT reconozcan.
+
+6. CONTACTO
+Proyecto: https://github.com/Gael1435/RisaMic (Issues)
