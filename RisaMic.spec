@@ -55,6 +55,20 @@ a = Analysis(
     optimize=1,
 )
 
+# PyInstaller detecta como dependencias las DLL de FFmpeg que viajan en redist/ffmpeg/bin
+# y las copia también en la raíz de _internal (duplicadas, ~157 MB). Las de la raíz se quitan:
+# ffmpeg.exe las carga de su propia carpeta redist/ffmpeg/bin.
+import re as _re
+_ff_re = _re.compile(r'^(avcodec|avfilter|avformat|avdevice|avutil|swscale|swresample)-\d+\.dll$', _re.I)
+
+
+def _is_root_ffmpeg_dup(entry):
+    name = str(entry[0]).replace('\\', '/')
+    return ('/' not in name) and bool(_ff_re.match(name))
+
+
+a.binaries = [b for b in a.binaries if not _is_root_ffmpeg_dup(b)]
+
 pyz = PYZ(a.pure)
 
 # En Windows: icono y recursos de versión. (En macOS/Linux el icono va en el código.)
